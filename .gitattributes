@@ -1,0 +1,3 @@
+# Keep Flutter's generated desktop runners out of GitHub's language statistics.
+linux/** linguist-vendored
+windows/** linguist-vendored
