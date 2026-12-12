@@ -1,4 +1,4 @@
-# My Recipe Book
+# Recipe Explorer
 
 Final project for Mobile App Design (Flutter), semester 2026-2.
 
@@ -14,8 +14,8 @@ Recipe Explorer lets you browse recipes by category, search for meals, read the 
 1. Install the Flutter SDK and start an Android or iOS emulator.
 2. Clone this repository:
    ```
-   git clone https://github.com/<username>/mobile-app-final-<student ID>.git
-   cd mobile-app-final-<student ID>
+   git clone https://github.com/viz1234567/mobile-app-final-2024691100.git
+   cd mobile-app-final-2024691100
    ```
 3. Get the packages: `flutter pub get`
 4. Run the app: `flutter run`
