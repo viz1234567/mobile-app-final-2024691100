@@ -2,10 +2,10 @@
 
 Final project for Mobile App Design (Flutter), semester 2026-2.
 
-- **Name:** Your Name
-- **Student ID:** 20260000
-- **App name:** My Recipe Book
-- **Flutter version:** PASTE THE FIRST LINE OF `flutter --version` HERE
+- **Name:** Vision Timilsina
+- **Student ID:** 2024691100
+- **App name:** Recipe Explorer
+- **Flutter version:** Flutter 3.50.3 • channel stable • https://github.com/flutter/flutter.git
 
 Recipe Explorer lets you browse recipes by category, search for meals, read the full recipe, and save favorites on the device. Recipe data comes from [TheMealDB](https://www.themealdb.com).
 
