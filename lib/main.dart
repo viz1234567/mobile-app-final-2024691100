@@ -4,6 +4,7 @@ import 'app_info.dart';
 import 'screens/favorites_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/search_screen.dart';
+import 'services/favorites_storage.dart';
 
 void main() {
   runApp(const RecipeApp());
@@ -38,6 +39,13 @@ class MainShell extends StatefulWidget {
 class _MainShellState extends State<MainShell> {
   int _currentIndex = 0; // 0 = Home, 1 = Search, 2 = Favorites
 
+  @override
+  void initState() {
+    super.initState();
+    // Read the saved favorites once, so the badge is right when the app opens.
+    FavoritesStorage().getFavorites();
+  }
+
   // Returns the screen for the selected tab.
   // The screen is rebuilt every time the tab changes, so the Favorites
   // screen always loads the latest saved favorites.
@@ -63,10 +71,22 @@ class _MainShellState extends State<MainShell> {
             _currentIndex = index;
           });
         },
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Search'),
-          BottomNavigationBarItem(icon: Icon(Icons.favorite), label: 'Favorites'),
+        items: [
+          const BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          const BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Search'),
+          BottomNavigationBarItem(
+            // Small number on the heart: how many recipes are saved.
+            icon: ValueListenableBuilder<int>(
+              valueListenable: FavoritesStorage.count,
+              builder: (context, count, child) => Badge.count(
+                count: count,
+                isLabelVisible: count > 0,
+                child: child,
+              ),
+              child: const Icon(Icons.favorite),
+            ),
+            label: 'Favorites',
+          ),
         ],
       ),
     );

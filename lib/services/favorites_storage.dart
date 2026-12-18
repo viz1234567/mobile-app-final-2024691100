@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/meal.dart';
@@ -12,9 +13,13 @@ import '../models/meal.dart';
 class FavoritesStorage {
   static const String _key = 'favorite_meals';
 
+  /// Number of saved favorites. Widgets that listen to it rebuild when it changes.
+  static final ValueNotifier<int> count = ValueNotifier<int>(0);
+
   Future<List<Meal>> getFavorites() async {
     final prefs = await SharedPreferences.getInstance();
     final List<String> saved = prefs.getStringList(_key) ?? [];
+    count.value = saved.length;
     return saved.map((text) => Meal.fromJson(jsonDecode(text))).toList();
   }
 
@@ -41,5 +46,6 @@ class FavoritesStorage {
     final List<String> texts =
         meals.map((meal) => jsonEncode(meal.toJson())).toList();
     await prefs.setStringList(_key, texts);
+    count.value = texts.length;
   }
 }

@@ -32,7 +32,13 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Favorites')),
+      appBar: AppBar(
+        title: ValueListenableBuilder<int>(
+          valueListenable: FavoritesStorage.count,
+          builder: (context, count, child) =>
+              Text(count > 0 ? 'Favorites ($count)' : 'Favorites'),
+        ),
+      ),
       body: FutureBuilder<List<Meal>>(
         future: _favoritesFuture,
         builder: (context, snapshot) {
